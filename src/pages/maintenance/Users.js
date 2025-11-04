@@ -83,7 +83,7 @@ const Users = () => {
 
     setLoading(true);
     try {
-      const response = await authAPI.register(newUserForm);
+      await authAPI.register(newUserForm);
       setMessage({ type: 'success', text: 'User created successfully' });
       // Reset form
       setNewUserForm({
@@ -114,7 +114,7 @@ const Users = () => {
 
     setLoading(true);
     try {
-      const response = await authAPI.updateUser(updateUserForm.userId, {
+      await authAPI.updateUser(updateUserForm.userId, {
         name: updateUserForm.name,
         email: updateUserForm.email,
         role: updateUserForm.role,
